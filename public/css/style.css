@@ -1,91 +1,55 @@
+
+/* ================================
+   CONFIGURAÇÕES GERAIS
+================================ */
+
 body {
     min-height: 100vh;
+    overflow-x: hidden;
 }
+
+img {
+    max-width: 100%;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+
+/* ================================
+   CARROSSEL / HERO
+================================ */
 
 .hero {
     position: relative;
-    height: 460px;
+    height: clamp(360px, 55vw, 460px);
     overflow: hidden;
+    border-radius: 12px;
 }
 
 .hero-img {
-    display: block;
-    width: 100%;
-    height: 460px;
-    object-fit: cover;
-    object-position: center 20%;
-}
-
-.hero-texto {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 2rem;
-
-    background: linear-gradient(to top,
-            rgba(0, 0, 0, 0.95) 0%,
-            rgba(0, 0, 0, 0.65) 55%,
-            rgba(0, 0, 0, 0) 100%);
-}
-
-.hero-texto p {
-    max-width: 38rem;
-}
-
-.card {
-    transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.card:hover {
-    transform: translateY(-4px);
-    border-color: #ffc107 !important;
-}
-
-.capa-album {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-}
-
-.galeria-img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    transition: transform 0.3s ease;
-}
-
-.galeria-img:hover {
-    transform: scale(1.03);
-}
-
-@media (max-width: 576px) {
-
-    .hero {
-    position: relative;
-    height: 460px;
-    overflow: hidden;
-}
-
-.hero-img {
-    display: block;
-    width: 100%;
-    height: 460px;
-    object-fit: cover;
-    object-position: center 20%;
     position: absolute;
     inset: 0;
-    z-index: 0;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 20%;
 }
 
 .hero-texto {
     position: absolute;
+    z-index: 2;
+
     left: 0;
     right: 0;
     bottom: 0;
-    padding: 2rem;
-    z-index: 2;
-    pointer-events: auto;
+
+    padding: clamp(1rem, 4vw, 2rem);
 
     background: linear-gradient(
         to top,
@@ -99,5 +63,190 @@ body {
     max-width: 38rem;
 }
 
-    
+
+/* ================================
+   CARDS
+================================ */
+
+.card {
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #ffc107 !important;
+}
+
+.capa-album {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+
+/* ================================
+   GALERIA DE IMAGENS
+================================ */
+
+.galeria-img {
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+
+    transition: transform 0.3s ease;
+}
+
+.galeria-img:hover {
+    transform: scale(1.03);
+}
+
+
+/* ================================
+   ESTATÍSTICAS / GRÁFICO
+================================ */
+
+#grafico-albuns {
+    display: block;
+    max-width: 100%;
+}
+
+#estatisticas .card {
+    overflow: hidden;
+}
+
+
+/* ================================
+   PESQUISA
+================================ */
+
+#form-busca input {
+    min-width: 0;
+}
+
+#form-busca button {
+    margin-bottom: 5px;
+}
+
+
+/* ================================
+   SOBRE O AUTOR
+================================ */
+
+#sobre .card {
+    overflow: hidden;
+}
+
+#sobre .rounded-circle {
+    flex-shrink: 0;
+}
+
+
+/* ================================
+   RODAPÉ
+================================ */
+
+footer {
+    margin-top: 2rem;
+}
+
+
+/* ================================
+   TABLETS
+================================ */
+
+@media (max-width: 991px) {
+
+    .navbar-nav {
+        padding-top: 1rem;
+    }
+
+    .navbar-nav .nav-link {
+        padding: 0.6rem 0;
+    }
+
+    .hero {
+        height: 400px;
+    }
+
+}
+
+
+/* ================================
+   CELULARES
+================================ */
+
+@media (max-width: 576px) {
+
+    .hero {
+        height: 360px;
+        border-radius: 8px;
+    }
+
+    .hero-img {
+        object-position: center 20%;
+    }
+
+    .hero-texto {
+        padding: 1.25rem;
+    }
+
+    .hero-texto h2 {
+        font-size: 1.5rem;
+    }
+
+    .hero-texto p {
+        font-size: 0.9rem;
+    }
+
+    .capa-album {
+        height: 220px;
+    }
+
+    .galeria-img {
+        height: 200px;
+    }
+
+    #estatisticas .card {
+        padding: 1rem !important;
+    }
+
+    #estatisticas canvas {
+        max-height: 300px;
+    }
+
+    #form-busca button {
+        margin: 4px;
+    }
+
+    #sobre .card {
+        padding: 1.5rem !important;
+    }
+
+    footer {
+        font-size: 0.85rem;
+        padding: 1.5rem 1rem !important;
+    }
+
+}
+
+
+/* ================================
+   ACESSIBILIDADE
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
 }

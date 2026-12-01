@@ -1,282 +1,131 @@
 
 // ==================================================
-// pMusic - Dados dos álbuns
+// pMusic - Dados dos álbuns e favoritos
 // ==================================================
-const dados = [
 
-    {
-        id: 1,
-        titulo: "Sobrevivendo no Inferno",
-        artista: "Racionais MC's",
-        ano: 1997,
-        tipo: "Álbum de estúdio",
-        gravadora: "Cosa Nostra",
-        genero: "Rap",
-        quantidadeFaixas: 12,
-        destaque: true,
+let dados = [];
+let favoritos = [];
+let graficoAlbuns = null;
 
-        descricao: "Um dos discos mais importantes da história do rap brasileiro, com músicas como Diário de um Detento e Capítulo 4, Versículo 3.",
+let usuarioLogado = null;
 
-        conteudo: "Lançado em 1997 pelo selo Cosa Nostra, Sobrevivendo no Inferno é considerado uma das obras mais importantes do rap nacional. O disco apresenta narrativas sobre desigualdade social, violência, racismo e cotidiano das periferias brasileiras. Em 2018, suas letras foram publicadas em livro e a obra passou a integrar a lista de leituras obrigatórias da Unicamp.",
+try {
 
-        faixas: [
-            "Jorge da Capadócia",
-            "Gênesis (Intro)",
-            "Capítulo 4, Versículo 3",
-            "Tô Ouvindo Alguém Me Chamar",
-            "Rapaz Comum",
-            "...",
-            "Diário de um Detento",
-            "Periferia é Periferia (Em Qualquer Lugar)",
-            "Qual Mentira Vou Acreditar",
-            "Mágico de Oz",
-            "Fórmula Mágica da Paz",
-            "Salve"
-        ],
+    usuarioLogado = JSON.parse(
+        sessionStorage.getItem("usuarioLogado")
+    );
 
-        imagem: "/public/images/sobrevivendoInferno.png",
+} catch (erro) {
 
-        fotos: [
-            {
-                titulo: "Capa de Sobrevivendo no Inferno",
-                imagem: "/public/images/sobrevivendoInferno.png"
-            },
-            {
-                titulo: "Racionais MC's",
-                imagem: "/public/images/racionais.png"
+    usuarioLogado = null;
+
+}
+
+
+// ==================================================
+// Carregar álbuns e favoritos da API
+// ==================================================
+
+async function carregarDados() {
+
+    try {
+
+        const resposta = await fetch("http://localhost:3000/albuns");
+
+        if (!resposta.ok) {
+            throw new Error("Não foi possível carregar os álbuns.");
+        }
+
+        dados = await resposta.json();
+
+
+        // Carregar favoritos do usuário logado
+
+        if (usuarioLogado) {
+
+            const respostaFavoritos = await fetch(
+                `http://localhost:3000/favoritos?usuarioId=${encodeURIComponent(usuarioLogado.id)}`
+            );
+
+            if (!respostaFavoritos.ok) {
+                throw new Error("Não foi possível carregar os favoritos.");
             }
-        ]
-    },
 
-    {
-        id: 2,
-        titulo: "Nada Como um Dia Após o Outro Dia",
-        artista: "Racionais MC's",
-        ano: 2002,
-        tipo: "Álbum duplo de estúdio",
-        gravadora: "Cosa Nostra",
-        genero: "Rap",
-        quantidadeFaixas: 21,
-        destaque: true,
+            favoritos = await respostaFavoritos.json();
 
-        descricao: "Álbum duplo lançado em 2002, conhecido por músicas como Negro Drama, Jesus Chorou e Vida Loka.",
+        }
 
-        conteudo: "Lançado em 2002, Nada Como um Dia Após o Outro Dia é um álbum duplo dividido em dois discos. A obra apresenta diferentes perspectivas sobre a vida nas periferias, relações pessoais, dificuldades sociais e experiências dos integrantes do grupo. Entre suas músicas mais conhecidas estão Negro Drama, Jesus Chorou e Da Ponte Pra Cá.",
 
-        faixas: [
-            "Sou + Você",
-            "Vivão e Vivendo",
-            "V.L. (Intro)",
-            "V.L. (Parte I)",
-            "Negro Drama",
-            "A Vítima",
-            "Na Fé Firmão",
-            "12 de Outubro",
-            "Eu Sou 157",
-            "A Vida é Desafio",
-            "1 por Amor, 2 por Dinheiro",
-            "De Volta à Cena",
-            "Otus 500",
-            "Crime Vai e Vem",
-            "Jesus Chorou",
-            "Fone (Intro)",
-            "Estilo Cachorro",
-            "V.L. (Parte II)",
-            "Expresso da Meia-Noite",
-            "Trutas e Quebradas",
-            "Da Ponte Pra Cá"
-        ],
+        console.log("Álbuns carregados:", dados);
+        console.log("Favoritos carregados:", favoritos);
 
-        imagem: "/public/images/vidaLoka.png",
 
-        fotos: [
-            {
-                titulo: "Capa de Nada Como um Dia Após o Outro Dia",
-                imagem: "/public/images/vidaLoka.png"
-            },
-            {
-                titulo: "Racionais MC's",
-                imagem: "/public/images/racionais.png"
-            }
-        ]
-    },
+        montarHome();
 
-    {
-        id: 3,
-        titulo: "Raio X do Brasil",
-        artista: "Racionais MC's",
-        ano: 1993,
-        tipo: "Álbum de estúdio",
-        gravadora: "Zimbabwe Records",
-        genero: "Rap",
-        quantidadeFaixas: 8,
-        destaque: true,
+        montarDetalhes();
 
-        descricao: "Disco de 1993 que apresenta músicas marcantes como Fim de Semana no Parque e Homem na Estrada.",
+        montarGrafico();
 
-        conteudo: "Lançado em 1993 pela Zimbabwe Records, Raio X do Brasil apresenta um retrato das desigualdades sociais e da realidade vivida nas periferias brasileiras. O trabalho ajudou a consolidar a identidade musical e temática dos Racionais MC's.",
 
-        faixas: [
-            "Introdução",
-            "Fim de Semana no Parque",
-            "Parte II",
-            "Mano na Porta do Bar",
-            "Homem na Estrada",
-            "Júri Racional",
-            "Fio da Navalha",
-            "Agradecimentos"
-        ],
+    } catch (erro) {
 
-        imagem: "/public/images/raioX.png",
+        console.error("Erro ao carregar os dados:", erro);
 
-        fotos: [
-            {
-                titulo: "Capa de Raio X do Brasil",
-                imagem: "/public/images/raioX.png"
-            },
-            {
-                titulo: "Racionais MC's",
-                imagem: "/public/images/racionais.png"
-            }
-        ]
-    },
+        const lista = document.getElementById("lista");
 
-    {
-        id: 4,
-        titulo: "Holocausto Urbano",
-        artista: "Racionais MC's",
-        ano: 1990,
-        tipo: "EP",
-        gravadora: "Zimbabwe Records",
-        genero: "Rap",
-        quantidadeFaixas: 6,
-        destaque: false,
+        if (lista) {
 
-        descricao: "Primeiro EP do grupo, lançado em 1990, com letras de denúncia social e crítica à realidade das periferias.",
+            lista.innerHTML = `
 
-        conteudo: "Lançado em 1990 pela Zimbabwe Records, Holocausto Urbano é o EP de estreia dos Racionais MC's. O trabalho apresenta temas como racismo, desigualdade social, violência e dificuldades enfrentadas pelos moradores das periferias de São Paulo.",
+                <div class="col-12">
 
-        faixas: [
-            "Pânico na Zona Sul",
-            "Beco Sem Saída",
-            "Hey Boy",
-            "Mulheres Vulgares",
-            "Racistas Otários",
-            "Tempos Difíceis"
-        ],
+                    <p class="text-center text-danger">
+                        Erro ao carregar os dados.
+                        Verifique se o servidor está funcionando.
+                    </p>
 
-        imagem: "/public/images/urbano.png",
+                </div>
 
-        fotos: [
-            {
-                titulo: "Capa de Holocausto Urbano",
-                imagem: "/public/images/urbano.png"
-            },
-            {
-                titulo: "Racionais MC's",
-                imagem: "/public/images/racionais.png"
-            }
-        ]
-    },
+            `;
 
-    {
-        id: 5,
-        titulo: "Escolha o Seu Caminho",
-        artista: "Racionais MC's",
-        ano: 1992,
-        tipo: "EP",
-        gravadora: "Zimbabwe Records",
-        genero: "Rap",
-        quantidadeFaixas: 4,
-        destaque: false,
+        }
 
-        descricao: "EP lançado em 1992, com diferentes versões da música Voz Ativa e a faixa Negro Limitado.",
-
-        conteudo: "Lançado em 1992 pela Zimbabwe Records, Escolha o Seu Caminho é o segundo EP dos Racionais MC's. O trabalho reúne diferentes versões de Voz Ativa e a música Negro Limitado, mantendo a abordagem crítica e social característica do grupo.",
-
-        faixas: [
-            "Voz Ativa (Versão Rádio)",
-            "Voz Ativa (Versão Baile)",
-            "Voz Ativa (Capela)",
-            "Negro Limitado"
-        ],
-
-        imagem: "/public/images/caminho.png",
-
-        fotos: [
-            {
-                titulo: "Capa de Escolha o Seu Caminho",
-                imagem: "/public/images/caminho.png"
-            },
-            {
-                titulo: "Racionais MC's",
-                imagem: "/public/images/racionais.png"
-            }
-        ]
-    },
-
-    {
-        id: 6,
-        titulo: "Cores & Valores",
-        artista: "Racionais MC's",
-        ano: 2014,
-        tipo: "Álbum de estúdio",
-        gravadora: "Cosa Nostra",
-        genero: "Rap",
-        quantidadeFaixas: 15,
-        destaque: false,
-
-        descricao: "Álbum lançado em 2014, marcando o retorno do grupo com uma sonoridade diferente e 15 faixas.",
-
-        conteudo: "Lançado em 2014, Cores & Valores é o sexto trabalho de estúdio dos Racionais MC's. O disco apresenta uma sonoridade diferente em relação aos trabalhos anteriores e reúne 15 faixas. Entre elas estão Cores & Valores, Preto Zica, A Praça e Quanto Vale o Show?.",
-
-        faixas: [
-            "Cores & Valores",
-            "Somos o Que Somos",
-            "Cores & Valores: Preto e Amarelo",
-            "Trilha",
-            "Eu Te Disse",
-            "Preto Zica",
-            "Cores & Valores: Finado 'Neguin'",
-            "Eu Compro",
-            "A Escolha Que Eu Fiz",
-            "A Praça",
-            "O Mal e o Bem",
-            "Você Me Deve",
-            "Quanto Vale o Show?",
-            "Coração Barrabaz",
-            "Eu Te Proponho"
-        ],
-
-        imagem: "/public/images/cores.png",
-
-        fotos: [
-            {
-                titulo: "Capa de Cores & Valores",
-                imagem: "/public/images/cores.png"
-            },
-            {
-                titulo: "Racionais MC's",
-                imagem: "/public/images/racionais.png"
-            }
-        ]
     }
 
-];
+}
 
 
 // ==================================================
-// Card de álbum
+// Verificar se um álbum está favoritado
+// ==================================================
+
+function estaFavoritado(albumId) {
+
+    return favoritos.some(favorito =>
+        String(favorito.albumId) === String(albumId)
+    );
+
+}
+
+
+// ==================================================
+// Criar card de álbum
 // ==================================================
 
 function criarCard(item) {
 
+    const favoritado = estaFavoritado(item.id);
+
     return `
+
         <div class="col-12 col-md-4">
 
-            <a href="detalhes.html?id=${item.id}" class="text-decoration-none">
+            <div class="card bg-black text-light border-secondary h-100 p-2">
 
-                <div class="card bg-black text-light border-secondary h-100 p-2">
+                <a
+                    href="detalhes.html?id=${encodeURIComponent(item.id)}"
+                    class="text-decoration-none text-light"
+                >
 
                     <img
                         src="${item.imagem}"
@@ -299,28 +148,156 @@ function criarCard(item) {
                         </p>
 
                         <p class="text-secondary small">
-                            ${item.descricao}
+                            ${item.descricao || ""}
                         </p>
 
                     </div>
 
+                </a>
+
+                <div class="text-center pb-2">
+
+                    <button
+                        type="button"
+                        class="btn btn-sm ${favoritado ? "btn-warning" : "btn-outline-warning"}"
+                        data-favorito="${item.id}"
+                    >
+
+                        ${favoritado ? "♥ Favoritado" : "♡ Favoritar"}
+
+                    </button>
+
                 </div>
 
-            </a>
+            </div>
 
         </div>
+
     `;
 
 }
 
 
 // ==================================================
-// Normalização de textos
+// Adicionar ou remover favorito
+// ==================================================
+
+async function alternarFavorito(albumId) {
+
+    if (!usuarioLogado) {
+
+        alert("Você precisa entrar na sua conta para favoritar álbuns.");
+
+        window.location.href = "login.html";
+
+        return;
+
+    }
+
+    try {
+
+        const favoritoExistente = favoritos.find(favorito =>
+            String(favorito.albumId) === String(albumId)
+        );
+
+
+        // Remover favorito
+
+        if (favoritoExistente) {
+
+            const resposta = await fetch(
+                `http://localhost:3000/favoritos/${encodeURIComponent(favoritoExistente.id)}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+            if (!resposta.ok) {
+                throw new Error("Não foi possível remover o favorito.");
+            }
+
+        }
+
+
+        // Adicionar favorito
+
+        else {
+
+            const novoFavorito = {
+
+                usuarioId: usuarioLogado.id,
+
+                albumId: Number(albumId)
+
+            };
+
+            const resposta = await fetch(
+                "http://localhost:3000/favoritos",
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(novoFavorito)
+
+                }
+            );
+
+            if (!resposta.ok) {
+                throw new Error("Não foi possível adicionar o favorito.");
+            }
+
+        }
+
+
+        // Atualizar favoritos na memória
+
+        const respostaAtualizada = await fetch(
+            `http://localhost:3000/favoritos?usuarioId=${encodeURIComponent(usuarioLogado.id)}`
+        );
+
+        if (!respostaAtualizada.ok) {
+            throw new Error("Não foi possível atualizar os favoritos.");
+        }
+
+        favoritos = await respostaAtualizada.json();
+
+
+        // Atualizar interface
+
+        if (document.getElementById("lista")) {
+            filtrar();
+        }
+
+        if (document.getElementById("detalhes")) {
+            montarDetalhes();
+        }
+
+        if (typeof montarFavoritos === "function") {
+            montarFavoritos();
+        }
+
+    } catch (erro) {
+
+        console.error("Erro ao atualizar favorito:", erro);
+
+        alert("Não foi possível atualizar o favorito.");
+
+    }
+
+}
+
+
+// ==================================================
+// Normalizar textos para pesquisa
 // ==================================================
 
 function normalizar(texto) {
 
-    return texto
+    return String(texto || "")
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase()
@@ -330,7 +307,7 @@ function normalizar(texto) {
 
 
 // ==================================================
-// Carrossel de destaques
+// Montar carrossel de destaques
 // ==================================================
 
 function montarDestaques() {
@@ -341,9 +318,11 @@ function montarDestaques() {
 
     const destaques = dados.filter(item => item.destaque);
 
+
     if (destaques.length === 0) {
 
         container.innerHTML = `
+
             <div class="carousel-item active">
 
                 <div class="hero bg-black d-flex align-items-center justify-content-center">
@@ -355,10 +334,13 @@ function montarDestaques() {
                 </div>
 
             </div>
+
         `;
 
         return;
+
     }
+
 
     container.innerHTML = destaques.map((item, indice) => `
 
@@ -367,11 +349,13 @@ function montarDestaques() {
             <div class="hero">
 
                 <a href="./detalhes.html?id=${encodeURIComponent(item.id)}">
+
                     <img
                         src="${item.imagem}"
                         class="hero-img"
                         alt="Capa do álbum ${item.titulo}"
                     >
+
                 </a>
 
                 <div class="hero-texto">
@@ -381,10 +365,8 @@ function montarDestaques() {
                     </h2>
 
                     <p class="text-light mb-3">
-                        ${item.descricao}
+                        ${item.descricao || ""}
                     </p>
-
-                    
 
                 </div>
 
@@ -398,30 +380,46 @@ function montarDestaques() {
 
 
 // ==================================================
-// Renderização da lista de álbuns
+// Renderizar lista de álbuns
 // ==================================================
 
 function renderizarLista(lista) {
 
     const container = document.getElementById("lista");
+
     const contador = document.getElementById("contador");
 
     if (!container) return;
 
-    container.innerHTML = lista.length
-        ? lista.map(criarCard).join("")
-        : `
-            <p class="text-center text-secondary">
-                Nenhum álbum encontrado. Tente outro nome.
-            </p>
+
+    if (lista.length > 0) {
+
+        container.innerHTML = lista.map(criarCard).join("");
+
+    } else {
+
+        container.innerHTML = `
+
+            <div class="col-12">
+
+                <p class="text-center text-secondary">
+                    Nenhum álbum encontrado.
+                    Tente pesquisar por outro termo.
+                </p>
+
+            </div>
+
         `;
+
+    }
+
 
     if (contador) {
 
-        contador.textContent = `
-            ${lista.length}
-            ${lista.length === 1 ? "álbum encontrado" : "álbuns encontrados"}
-        `;
+        contador.textContent =
+            `${lista.length} ${lista.length === 1
+                ? "álbum encontrado"
+                : "álbuns encontrados"}`;
 
     }
 
@@ -429,25 +427,44 @@ function renderizarLista(lista) {
 
 
 // ==================================================
-// Filtragem de álbuns
+// Filtrar álbuns por título, descrição e artista
 // ==================================================
 
 function filtrar() {
 
     const campoAlbum = document.getElementById("busca-album");
+
     const campoArtista = document.getElementById("busca-artista");
 
     if (!campoAlbum || !campoArtista) return;
 
-    const album = normalizar(campoAlbum.value);
-    const artista = normalizar(campoArtista.value);
 
-    const resultado = dados.filter(item =>
+    const termoAlbum = normalizar(campoAlbum.value);
 
-        normalizar(item.titulo).includes(album) &&
-        normalizar(item.artista).includes(artista)
+    const termoArtista = normalizar(campoArtista.value);
 
-    );
+
+    const resultado = dados.filter(item => {
+
+        const titulo = normalizar(item.titulo);
+
+        const descricao = normalizar(item.descricao);
+
+        const artista = normalizar(item.artista);
+
+
+        const correspondeAlbum =
+            titulo.includes(termoAlbum) ||
+            descricao.includes(termoAlbum);
+
+        const correspondeArtista =
+            artista.includes(termoArtista);
+
+
+        return correspondeAlbum && correspondeArtista;
+
+    });
+
 
     renderizarLista(resultado);
 
@@ -455,7 +472,7 @@ function filtrar() {
 
 
 // ==================================================
-// Montagem dos artistas
+// Montar lista de artistas
 // ==================================================
 
 function montarArtistas() {
@@ -464,41 +481,152 @@ function montarArtistas() {
 
     if (!container) return;
 
-    const artistas = [...new Set(dados.map(d => d.artista))];
+
+    const artistas = [...new Set(
+        dados.map(item => item.artista)
+    )];
+
 
     container.innerHTML = artistas.map(nome => {
 
-        const quantidade = dados.filter(d => d.artista === nome).length;
+        const quantidade = dados.filter(
+            item => item.artista === nome
+        ).length;
+
 
         return `
+
             <button
                 type="button"
                 class="btn btn-outline-warning rounded-pill"
                 data-artista="${nome}"
             >
+
                 ${nome} (${quantidade})
+
             </button>
+
         `;
 
     }).join("");
 
+}
 
-    container.addEventListener("click", e => {
 
-        const botao = e.target.closest("button[data-artista]");
+// ==================================================
+// Montar página inicial
+// ==================================================
 
-        if (!botao) return;
+function montarHome() {
+
+    if (!document.getElementById("lista")) return;
+
+
+    montarDestaques();
+
+    renderizarLista(dados);
+
+    montarArtistas();
+
+}
+
+
+// ==================================================
+// Eventos da página inicial
+// ==================================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const campoAlbum = document.getElementById("busca-album");
+
+    const campoArtista = document.getElementById("busca-artista");
+
+    const formulario = document.getElementById("form-busca");
+
+
+    if (campoAlbum) {
+
+        campoAlbum.addEventListener("input", filtrar);
+
+    }
+
+
+    if (campoArtista) {
+
+        campoArtista.addEventListener("input", filtrar);
+
+    }
+
+
+    if (formulario) {
+
+        formulario.addEventListener("submit", evento => {
+
+            evento.preventDefault();
+
+            filtrar();
+
+        });
+
+
+        formulario.addEventListener("reset", () => {
+
+            setTimeout(() => {
+
+                filtrar();
+
+            }, 0);
+
+        });
+
+    }
+
+});
+
+
+// ==================================================
+// Eventos dos botões de artistas e favoritos
+// ==================================================
+
+document.addEventListener("click", evento => {
+
+    // Botão de favorito
+
+    const botaoFavorito = evento.target.closest("[data-favorito]");
+
+    if (botaoFavorito) {
+
+        const albumId = botaoFavorito.dataset.favorito;
+
+        alternarFavorito(albumId);
+
+        return;
+
+    }
+
+
+    // Botão de artista
+
+    const botaoArtista = evento.target.closest("[data-artista]");
+
+    if (botaoArtista) {
 
         const campoAlbum = document.getElementById("busca-album");
+
         const campoArtista = document.getElementById("busca-artista");
 
-        if (campoAlbum) campoAlbum.value = "";
 
-        if (campoArtista) {
-            campoArtista.value = botao.dataset.artista;
+        if (campoAlbum) {
+            campoAlbum.value = "";
         }
 
+        if (campoArtista) {
+            campoArtista.value = botaoArtista.dataset.artista;
+        }
+
+
         filtrar();
+
 
         const secaoAlbuns = document.getElementById("albuns");
 
@@ -510,54 +638,13 @@ function montarArtistas() {
 
         }
 
-    });
+    }
 
-}
+});
 
 
 // ==================================================
-// Montagem da página inicial
-// ==================================================
-
-function montarHome() {
-
-    if (!document.getElementById("lista")) return;
-
-    montarDestaques();
-
-    renderizarLista(dados);
-
-    montarArtistas();
-
-    const campoAlbum = document.getElementById("busca-album");
-    const campoArtista = document.getElementById("busca-artista");
-    const formulario = document.getElementById("form-busca");
-
-    if (campoAlbum) {
-        campoAlbum.addEventListener("input", filtrar);
-    }
-
-    if (campoArtista) {
-        campoArtista.addEventListener("input", filtrar);
-    }
-
-    if (formulario) {
-
-        formulario.addEventListener("submit", e => {
-
-            e.preventDefault();
-
-            filtrar();
-
-        });
-
-    }
-
-}
-
-
-// ==================================================
-// Página de detalhes
+// Montar página de detalhes
 // ==================================================
 
 function montarDetalhes() {
@@ -566,15 +653,21 @@ function montarDetalhes() {
 
     if (!container) return;
 
+
     const parametros = new URLSearchParams(window.location.search);
 
-    const id = Number(parametros.get("id"));
+    const id = parametros.get("id");
 
-    const item = dados.find(d => d.id === id);
+
+    const item = dados.find(d =>
+        String(d.id) === String(id)
+    );
+
 
     if (!item) {
 
         container.innerHTML = `
+
             <div class="text-center">
 
                 <h2 class="text-warning">
@@ -587,23 +680,28 @@ function montarDetalhes() {
 
                 <a
                     href="index.html#albuns"
-                    class="btn btn-warning rounded-pill px-4 fw-bold"
+                    class="btn btn-warning rounded-pill px-4"
                 >
                     Voltar aos álbuns
                 </a>
 
             </div>
+
         `;
 
         return;
 
     }
 
+
     document.title = `${item.titulo} | pMusic`;
 
+
     const relacionados = dados.filter(d =>
-        d.artista === item.artista && d.id !== item.id
+        d.artista === item.artista &&
+        String(d.id) !== String(item.id)
     );
+
 
     const fotos = item.fotos && item.fotos.length > 0
         ? item.fotos
@@ -613,6 +711,12 @@ function montarDetalhes() {
                 imagem: item.imagem
             }
         ];
+
+
+    const faixas = item.faixas || [];
+
+    const favoritado = estaFavoritado(item.id);
+
 
     container.innerHTML = `
 
@@ -639,6 +743,16 @@ function montarDetalhes() {
                 <p class="text-secondary">
                     ${item.artista}
                 </p>
+
+                <button
+                    type="button"
+                    class="btn ${favoritado ? "btn-warning" : "btn-outline-warning"} mb-3"
+                    data-favorito="${item.id}"
+                >
+
+                    ${favoritado ? "♥ Favoritado" : "♡ Favoritar"}
+
+                </button>
 
                 <hr class="border-secondary">
 
@@ -669,14 +783,16 @@ function montarDetalhes() {
                 </h2>
 
                 <p>
-                    ${item.conteudo}
+                    ${item.conteudo || item.descricao || ""}
                 </p>
 
                 <a
                     href="index.html#albuns"
                     class="btn btn-outline-warning rounded-pill px-4 mt-3"
                 >
+
                     Voltar aos álbuns
+
                 </a>
 
             </div>
@@ -694,7 +810,7 @@ function montarDetalhes() {
 
             <ol class="list-group list-group-numbered">
 
-                ${item.faixas.map(faixa => `
+                ${faixas.map(faixa => `
 
                     <li class="list-group-item bg-black text-light border-secondary">
                         ${faixa}
@@ -758,7 +874,7 @@ function montarDetalhes() {
 
         <!-- Álbuns relacionados -->
 
-        ${relacionados.length ? `
+        ${relacionados.length > 0 ? `
 
             <section class="mt-5">
 
@@ -782,9 +898,168 @@ function montarDetalhes() {
 
 
 // ==================================================
+// Gráfico de álbuns por ano
+// ==================================================
+
+function montarGrafico() {
+
+    const canvas = document.getElementById("grafico-albuns");
+
+    if (!canvas || typeof Chart === "undefined") return;
+
+
+    // Agrupar os álbuns por ano
+
+    const quantidadePorAno = {};
+
+    dados.forEach(item => {
+
+        const ano = item.ano;
+
+        if (!ano) return;
+
+        quantidadePorAno[ano] = (quantidadePorAno[ano] || 0) + 1;
+
+    });
+
+
+    // Ordenar os anos
+
+    const anos = Object.keys(quantidadePorAno).sort(
+        (a, b) => Number(a) - Number(b)
+    );
+
+    const quantidades = anos.map(
+        ano => quantidadePorAno[ano]
+    );
+
+
+    // Destruir gráfico anterior, se existir
+
+    if (graficoAlbuns) {
+
+        graficoAlbuns.destroy();
+
+    }
+
+
+    // Criar gráfico
+
+    graficoAlbuns = new Chart(canvas, {
+
+        type: "bar",
+
+        data: {
+
+            labels: anos,
+
+            datasets: [{
+
+                label: "Quantidade de álbuns",
+
+                data: quantidades,
+
+                backgroundColor: "#ffc107",
+
+                borderColor: "#ffc107",
+
+                borderWidth: 1,
+
+                borderRadius: 6
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+
+                    labels: {
+
+                        color: "#ffffff"
+
+                    }
+
+                }
+
+            },
+
+            scales: {
+
+                x: {
+
+                    ticks: {
+
+                        color: "#ffffff"
+
+                    },
+
+                    title: {
+
+                        display: true,
+
+                        text: "Ano de lançamento",
+
+                        color: "#ffc107"
+
+                    },
+
+                    grid: {
+
+                        color: "#333333"
+
+                    }
+
+                },
+
+                y: {
+
+                    beginAtZero: true,
+
+                    ticks: {
+
+                        precision: 0,
+
+                        color: "#ffffff"
+
+                    },
+
+                    title: {
+
+                        display: true,
+
+                        text: "Quantidade de álbuns",
+
+                        color: "#ffc107"
+
+                    },
+
+                    grid: {
+
+                        color: "#333333"
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+
+// ==================================================
 // Inicialização
 // ==================================================
 
-montarHome();
-
-montarDetalhes();
+carregarDados();

@@ -1,0 +1,243 @@
+{
+  "albuns": [
+    {
+      "id": 1,
+      "titulo": "Sobrevivendo no Inferno",
+      "artista": "Racionais MC's",
+      "ano": 1997,
+      "tipo": "Álbum de estúdio",
+      "gravadora": "Cosa Nostra",
+      "genero": "Rap",
+      "quantidadeFaixas": 12,
+      "destaque": true,
+      "descricao": "Um dos discos mais importantes da história do rap brasileiro, com músicas como Diário de um Detento e Capítulo 4, Versículo 3.",
+      "conteudo": "Lançado em 1997 pelo selo Cosa Nostra, Sobrevivendo no Inferno é considerado uma das obras mais importantes do rap nacional. O disco apresenta narrativas sobre desigualdade social, violência, racismo e cotidiano das periferias brasileiras. Em 2018, suas letras foram publicadas em livro e a obra passou a integrar a lista de leituras obrigatórias da Unicamp.",
+      "faixas": [
+        "Jorge da Capadócia",
+        "Gênesis (Intro)",
+        "Capítulo 4, Versículo 3",
+        "Tô Ouvindo Alguém Me Chamar",
+        "Rapaz Comum",
+        "...",
+        "Diário de um Detento",
+        "Periferia é Periferia (Em Qualquer Lugar)",
+        "Qual Mentira Vou Acreditar",
+        "Mágico de Oz",
+        "Fórmula Mágica da Paz",
+        "Salve"
+      ],
+      "imagem": "/public/images/sobrevivendoInferno.png",
+      "fotos": [
+        {
+          "titulo": "Capa de Sobrevivendo no Inferno",
+          "imagem": "/public/images/sobrevivendoInferno.png"
+        },
+        {
+          "titulo": "Racionais MC's",
+          "imagem": "/public/images/racionais.png"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "titulo": "Nada Como um Dia Após o Outro Dia",
+      "artista": "Racionais MC's",
+      "ano": 2002,
+      "tipo": "Álbum duplo de estúdio",
+      "gravadora": "Cosa Nostra",
+      "genero": "Rap",
+      "quantidadeFaixas": 21,
+      "destaque": true,
+      "descricao": "Álbum duplo lançado em 2002, conhecido por músicas como Negro Drama, Jesus Chorou e Vida Loka.",
+      "conteudo": "Lançado em 2002, Nada Como um Dia Após o Outro Dia é um álbum duplo dividido em dois discos. A obra apresenta diferentes perspectivas sobre a vida nas periferias, relações pessoais, dificuldades sociais e experiências dos integrantes do grupo. Entre suas músicas mais conhecidas estão Negro Drama, Jesus Chorou e Da Ponte Pra Cá.",
+      "faixas": [
+        "Sou + Você",
+        "Vivão e Vivendo",
+        "V.L. (Intro)",
+        "V.L. (Parte I)",
+        "Negro Drama",
+        "A Vítima",
+        "Na Fé Firmão",
+        "12 de Outubro",
+        "Eu Sou 157",
+        "A Vida é Desafio",
+        "1 por Amor, 2 por Dinheiro",
+        "De Volta à Cena",
+        "Otus 500",
+        "Crime Vai e Vem",
+        "Jesus Chorou",
+        "Fone (Intro)",
+        "Estilo Cachorro",
+        "V.L. (Parte II)",
+        "Expresso da Meia-Noite",
+        "Trutas e Quebradas",
+        "Da Ponte Pra Cá"
+      ],
+      "imagem": "/public/images/vidaLoka.png",
+      "fotos": [
+        {
+          "titulo": "Capa de Nada Como um Dia Após o Outro Dia",
+          "imagem": "/public/images/vidaLoka.png"
+        },
+        {
+          "titulo": "Racionais MC's",
+          "imagem": "/public/images/racionais.png"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "titulo": "Raio X do Brasil",
+      "artista": "Racionais MC's",
+      "ano": 1993,
+      "tipo": "Álbum de estúdio",
+      "gravadora": "Zimbabwe Records",
+      "genero": "Rap",
+      "quantidadeFaixas": 8,
+      "destaque": true,
+      "descricao": "Disco de 1993 que apresenta músicas marcantes como Fim de Semana no Parque e Homem na Estrada.",
+      "conteudo": "Lançado em 1993 pela Zimbabwe Records, Raio X do Brasil apresenta um retrato das desigualdades sociais e da realidade vivida nas periferias brasileiras. O trabalho ajudou a consolidar a identidade musical e temática dos Racionais MC's.",
+      "faixas": [
+        "Introdução",
+        "Fim de Semana no Parque",
+        "Parte II",
+        "Mano na Porta do Bar",
+        "Homem na Estrada",
+        "Júri Racional",
+        "Fio da Navalha",
+        "Agradecimentos"
+      ],
+      "imagem": "/public/images/raioX.png",
+      "fotos": [
+        {
+          "titulo": "Capa de Raio X do Brasil",
+          "imagem": "/public/images/raioX.png"
+        },
+        {
+          "titulo": "Racionais MC's",
+          "imagem": "/public/images/racionais.png"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "titulo": "Holocausto Urbano",
+      "artista": "Racionais MC's",
+      "ano": 1990,
+      "tipo": "EP",
+      "gravadora": "Zimbabwe Records",
+      "genero": "Rap",
+      "quantidadeFaixas": 6,
+      "destaque": false,
+      "descricao": "Primeiro EP do grupo, lançado em 1990, com letras de denúncia social e crítica à realidade das periferias.",
+      "conteudo": "Lançado em 1990 pela Zimbabwe Records, Holocausto Urbano é o EP de estreia dos Racionais MC's. O trabalho apresenta temas como racismo, desigualdade social, violência e dificuldades enfrentadas pelos moradores das periferias de São Paulo.",
+      "faixas": [
+        "Pânico na Zona Sul",
+        "Beco Sem Saída",
+        "Hey Boy",
+        "Mulheres Vulgares",
+        "Racistas Otários",
+        "Tempos Difíceis"
+      ],
+      "imagem": "/public/images/urbano.png",
+      "fotos": [
+        {
+          "titulo": "Capa de Holocausto Urbano",
+          "imagem": "/public/images/urbano.png"
+        },
+        {
+          "titulo": "Racionais MC's",
+          "imagem": "/public/images/racionais.png"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "titulo": "Escolha o Seu Caminho",
+      "artista": "Racionais MC's",
+      "ano": 1992,
+      "tipo": "EP",
+      "gravadora": "Zimbabwe Records",
+      "genero": "Rap",
+      "quantidadeFaixas": 4,
+      "destaque": false,
+      "descricao": "EP lançado em 1992, com diferentes versões da música Voz Ativa e a faixa Negro Limitado.",
+      "conteudo": "Lançado em 1992 pela Zimbabwe Records, Escolha o Seu Caminho é o segundo EP dos Racionais MC's. O trabalho reúne diferentes versões de Voz Ativa e a música Negro Limitado, mantendo a abordagem crítica e social característica do grupo.",
+      "faixas": [
+        "Voz Ativa (Versão Rádio)",
+        "Voz Ativa (Versão Baile)",
+        "Voz Ativa (Capela)",
+        "Negro Limitado"
+      ],
+      "imagem": "/public/images/caminho.png",
+      "fotos": [
+        {
+          "titulo": "Capa de Escolha o Seu Caminho",
+          "imagem": "/public/images/caminho.png"
+        },
+        {
+          "titulo": "Racionais MC's",
+          "imagem": "/public/images/racionais.png"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "titulo": "Cores & Valores",
+      "artista": "Racionais MC's",
+      "ano": 2014,
+      "tipo": "Álbum de estúdio",
+      "gravadora": "Cosa Nostra",
+      "genero": "Rap",
+      "quantidadeFaixas": 15,
+      "destaque": false,
+      "descricao": "Álbum lançado em 2014, marcando o retorno do grupo com uma sonoridade diferente e 15 faixas.",
+      "conteudo": "Lançado em 2014, Cores & Valores é o sexto trabalho de estúdio dos Racionais MC's. O disco apresenta uma sonoridade diferente em relação aos trabalhos anteriores e reúne 15 faixas. Entre elas estão Cores & Valores, Preto Zica, A Praça e Quanto Vale o Show?.",
+      "faixas": [
+        "Cores & Valores",
+        "Somos o Que Somos",
+        "Cores & Valores: Preto e Amarelo",
+        "Trilha",
+        "Eu Te Disse",
+        "Preto Zica",
+        "Cores & Valores: Finado 'Neguin'",
+        "Eu Compro",
+        "A Escolha Que Eu Fiz",
+        "A Praça",
+        "O Mal e o Bem",
+        "Você Me Deve",
+        "Quanto Vale o Show?",
+        "Coração Barrabaz",
+        "Eu Te Proponho"
+      ],
+      "imagem": "/public/images/cores.png",
+      "fotos": [
+        {
+          "titulo": "Capa de Cores & Valores",
+          "imagem": "/public/images/cores.png"
+        },
+        {
+          "titulo": "Racionais MC's",
+          "imagem": "/public/images/racionais.png"
+        }
+      ]
+    }
+  ],
+  "usuarios": [
+    {
+      "nome": "Ryan",
+      "email": "ryan@email.com",
+      "senha": "123456",
+      "admin": true,
+      "id": 1
+    },
+    {
+      "nome": "Teste",
+      "email": "teste@email.com",
+      "senha": "123456",
+      "admin": false,
+      "id": 2
+    }
+  ],
+  "favoritos": []
+}
