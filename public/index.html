@@ -6,21 +6,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>pMusic</title>
+    <title>pmusic. | Descubra música brasileira</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
     <link rel="stylesheet" href="./css/style.css">
 </head>
 
-<body class="bg-dark text-light">
+<body class="site-body">
 
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-black">
+        <nav class="navbar navbar-expand-lg navbar-dark site-navbar">
             <div class="container">
 
-                <a class="navbar-brand fw-bold text-warning fs-3" href="index.html">
-                    pMusic
+                <a class="navbar-brand fw-bold fs-3 d-flex align-items-center gap-2" href="index.html">
+                    <span class="brand-mark">p</span><span>music<span class="brand-dot">.</span></span>
                 </a>
 
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
@@ -29,7 +28,6 @@
                 </button>
 
                 <div class="collapse navbar-collapse" id="menu">
-
                     <ul class="navbar-nav ms-auto">
 
                         <li class="nav-item d-none" id="menu-admin">
@@ -77,19 +75,27 @@
                         </li>
 
                     </ul>
-
                 </div>
 
             </div>
         </nav>
     </header>
 
-
     <main>
 
-        <!-- Carrossel de destaques -->
+        <!-- Destaques -->
 
-        <section class="container py-5">
+        <section class="container hero-section pt-4 pb-3">
+
+            <div class="hero-intro">
+                <span class="eyebrow">MÚSICA BRASILEIRA, SEM FRONTEIRAS</span>
+
+                <h1>Descubra sons que <span>contam histórias.</span></h1>
+
+                <p>
+                    Explore álbuns, artistas e movimentos que fazem parte da nossa cultura musical.
+                </p>
+            </div>
 
             <div id="carrossel-destaques"
                 class="carousel slide carousel-fade"
@@ -107,7 +113,6 @@
 
                     <span class="carousel-control-prev-icon"></span>
                     <span class="visually-hidden">Anterior</span>
-
                 </button>
 
                 <button class="carousel-control-next"
@@ -117,55 +122,46 @@
 
                     <span class="carousel-control-next-icon"></span>
                     <span class="visually-hidden">Próximo</span>
-
                 </button>
 
             </div>
 
         </section>
 
-
         <!-- Álbuns -->
 
         <section id="albuns" class="container py-5">
 
             <div class="text-center mb-5">
+                <span class="eyebrow">A BIBLIOTECA</span>
 
-                <h1 class="text-warning fw-bold">Álbuns</h1>
+                <h2 class="section-title">Explore os álbuns</h2>
 
-                <p class="text-secondary">
-                    Explore os principais trabalhos dos Racionais MC's.
+                <p class="section-subtitle">
+                    Do rap ao rock, descubra diferentes vozes da música brasileira.
                 </p>
-
             </div>
-
 
             <!-- Pesquisa -->
 
             <form id="form-busca" class="row g-3 mb-4">
 
                 <div class="col-12 col-md-6">
-
                     <input
                         type="text"
                         id="busca-album"
                         class="form-control"
                         placeholder="Buscar por título ou descrição..."
-                        aria-label="Buscar por título ou descrição"
-                    >
-
+                        aria-label="Buscar por título ou descrição">
                 </div>
 
                 <div class="col-12 col-md-6">
-
                     <input
                         type="text"
                         id="busca-artista"
                         class="form-control"
                         placeholder="Buscar por artista..."
-                        aria-label="Buscar por artista"
-                    >
-
+                        aria-label="Buscar por artista">
                 </div>
 
                 <div class="col-12 text-center">
@@ -182,9 +178,7 @@
 
             </form>
 
-
             <p id="contador" class="text-secondary mb-4"></p>
-
 
             <!-- Lista de álbuns -->
 
@@ -194,17 +188,18 @@
 
         </section>
 
-
         <!-- Artistas -->
 
         <section id="artistas" class="container py-5">
 
             <div class="text-center mb-4">
 
-                <h2 class="text-warning fw-bold">Artistas</h2>
+                <span class="eyebrow">QUEM FAZ O SOM</span>
 
-                <p class="text-secondary">
-                    Conheça os artistas presentes no catálogo.
+                <h2 class="section-title">Artistas em destaque</h2>
+
+                <p class="section-subtitle">
+                    Navegue pelo catálogo a partir de quem está por trás de cada obra.
                 </p>
 
             </div>
@@ -218,39 +213,35 @@
 
         </section>
 
-
         <!-- Estatísticas -->
 
         <section id="estatisticas" class="container py-5">
 
             <div class="text-center mb-5">
 
-                <h2 class="text-warning fw-bold">
-                    Estatísticas musicais
-                </h2>
+                <span class="eyebrow">EM NÚMEROS</span>
 
-                <p class="text-secondary">
-                    Explore a distribuição dos álbuns por ano de lançamento.
+                <h2 class="section-title">A música em perspectiva</h2>
+
+                <p class="section-subtitle">
+                    Veja como os lançamentos do catálogo se distribuem ao longo dos anos.
                 </p>
 
             </div>
 
-            <div class="card bg-black border-secondary p-4">
+            <div class="card stats-card p-4">
 
-                <h3 class="h5 text-warning text-center mb-4">
+                <h3 class="h5 text-center mb-4">
                     Quantidade de álbuns por ano
                 </h3>
 
                 <div style="position: relative; height: 350px;">
-
                     <canvas id="grafico-albuns"></canvas>
-
                 </div>
 
             </div>
 
         </section>
-
 
         <!-- Sobre o projeto -->
 
@@ -258,46 +249,36 @@
 
             <div class="text-center mb-5">
 
-                <h2 class="text-warning fw-bold">
-                    Sobre o pMusic
+                <span class="eyebrow">SOBRE O PROJETO</span>
+
+                <h2 class="section-title">
+                    Música é memória, identidade e descoberta.
                 </h2>
 
                 <p class="text-secondary mx-auto" style="max-width: 700px;">
-
                     O pMusic é um catálogo musical desenvolvido para reunir
                     informações sobre álbuns, artistas e suas respectivas
                     músicas, proporcionando uma experiência de exploração
                     e descoberta musical.
-
                 </p>
 
             </div>
 
+            <!-- Desenvolvedor -->
 
-            <!-- Sobre o desenvolvedor -->
-
-            <div class="card bg-black border-secondary mx-auto p-4 p-md-5"
+            <div class="card author-card mx-auto p-4 p-md-5"
                 style="max-width: 850px;">
 
                 <div class="row align-items-center g-4">
 
-                    <!-- Avatar -->
-
                     <div class="col-12 col-md-4 text-center">
 
-                        <div class="rounded-circle bg-warning text-dark d-flex
-                            align-items-center justify-content-center mx-auto
-                            fw-bold shadow"
+                        <div class="author-avatar d-flex align-items-center justify-content-center mx-auto fw-bold shadow-sm"
                             style="width: 150px; height: 150px; font-size: 3rem;">
-
                             RG
-
                         </div>
 
                     </div>
-
-
-                    <!-- Informações -->
 
                     <div class="col-12 col-md-8 text-center text-md-start">
 
@@ -310,12 +291,10 @@
                         </p>
 
                         <p class="text-light">
-
                             Estudante de Sistemas de Informação, com formação
                             técnica em Desenvolvimento de Sistemas. Tenho
                             interesse em tecnologia, programação e
                             desenvolvimento de soluções digitais.
-
                         </p>
 
                         <div class="mb-3">
@@ -342,28 +321,20 @@
 
                         </div>
 
-
-                        <!-- Redes sociais -->
-
-                        <div class="d-flex flex-wrap justify-content-center
-                            justify-content-md-start gap-2 mt-4">
+                        <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2 mt-4">
 
                             <a href="https://github.com/Ryan3103"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="btn btn-outline-warning rounded-pill px-4">
-
                                 GitHub
-
                             </a>
 
                             <a href="https://www.linkedin.com/in/ryan-gabriel-dev/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="btn btn-outline-warning rounded-pill px-4">
-
                                 LinkedIn
-
                             </a>
 
                         </div>
@@ -378,10 +349,9 @@
 
     </main>
 
-
     <!-- Rodapé -->
 
-    <footer class="bg-black text-center py-4">
+    <footer class="site-footer text-center py-4">
 
         <p class="text-secondary mb-0">
             © 2026 pMusic - Desenvolvido por Ryan Gabriel Silva.
@@ -389,17 +359,12 @@
 
     </footer>
 
-
-    <!-- Bibliotecas e scripts -->
+    <!-- Scripts -->
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
     <script src="./js/auth.js"></script>
-
     <script src="./js/app.js"></script>
 
 </body>
-
 </html>

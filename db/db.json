@@ -11,7 +11,7 @@
       "quantidadeFaixas": 12,
       "destaque": true,
       "descricao": "Um dos discos mais importantes da história do rap brasileiro, com músicas como Diário de um Detento e Capítulo 4, Versículo 3.",
-      "conteudo": "Lançado em 1997 pelo selo Cosa Nostra, Sobrevivendo no Inferno é considerado uma das obras mais importantes do rap nacional. O disco apresenta narrativas sobre desigualdade social, violência, racismo e cotidiano das periferias brasileiras. Em 2018, suas letras foram publicadas em livro e a obra passou a integrar a lista de leituras obrigatórias da Unicamp.",
+      "conteudo": "Lançado em 1997 pelo selo Cosa Nostra, Sobrevivendo no Inferno é considerado uma das obras mais importantes do rap nacional. O disco apresenta narrativas sobre desigualdade social, violência, racismo e cotidiano das periferias brasileiras.",
       "faixas": [
         "Jorge da Capadócia",
         "Gênesis (Intro)",
@@ -49,7 +49,7 @@
       "quantidadeFaixas": 21,
       "destaque": true,
       "descricao": "Álbum duplo lançado em 2002, conhecido por músicas como Negro Drama, Jesus Chorou e Vida Loka.",
-      "conteudo": "Lançado em 2002, Nada Como um Dia Após o Outro Dia é um álbum duplo dividido em dois discos. A obra apresenta diferentes perspectivas sobre a vida nas periferias, relações pessoais, dificuldades sociais e experiências dos integrantes do grupo. Entre suas músicas mais conhecidas estão Negro Drama, Jesus Chorou e Da Ponte Pra Cá.",
+      "conteudo": "Lançado em 2002, Nada Como um Dia Após o Outro Dia é um álbum duplo dividido em dois discos. A obra apresenta diferentes perspectivas sobre a vida nas periferias, relações pessoais e dificuldades sociais.",
       "faixas": [
         "Sou + Você",
         "Vivão e Vivendo",
@@ -96,7 +96,7 @@
       "quantidadeFaixas": 8,
       "destaque": true,
       "descricao": "Disco de 1993 que apresenta músicas marcantes como Fim de Semana no Parque e Homem na Estrada.",
-      "conteudo": "Lançado em 1993 pela Zimbabwe Records, Raio X do Brasil apresenta um retrato das desigualdades sociais e da realidade vivida nas periferias brasileiras. O trabalho ajudou a consolidar a identidade musical e temática dos Racionais MC's.",
+      "conteudo": "Lançado em 1993, Raio X do Brasil apresenta um retrato das desigualdades sociais e da realidade vivida nas periferias brasileiras.",
       "faixas": [
         "Introdução",
         "Fim de Semana no Parque",
@@ -130,7 +130,7 @@
       "quantidadeFaixas": 6,
       "destaque": false,
       "descricao": "Primeiro EP do grupo, lançado em 1990, com letras de denúncia social e crítica à realidade das periferias.",
-      "conteudo": "Lançado em 1990 pela Zimbabwe Records, Holocausto Urbano é o EP de estreia dos Racionais MC's. O trabalho apresenta temas como racismo, desigualdade social, violência e dificuldades enfrentadas pelos moradores das periferias de São Paulo.",
+      "conteudo": "Lançado em 1990, Holocausto Urbano é o EP de estreia dos Racionais MC's.",
       "faixas": [
         "Pânico na Zona Sul",
         "Beco Sem Saída",
@@ -162,7 +162,7 @@
       "quantidadeFaixas": 4,
       "destaque": false,
       "descricao": "EP lançado em 1992, com diferentes versões da música Voz Ativa e a faixa Negro Limitado.",
-      "conteudo": "Lançado em 1992 pela Zimbabwe Records, Escolha o Seu Caminho é o segundo EP dos Racionais MC's. O trabalho reúne diferentes versões de Voz Ativa e a música Negro Limitado, mantendo a abordagem crítica e social característica do grupo.",
+      "conteudo": "Segundo EP dos Racionais MC's, mantendo a abordagem crítica e social característica do grupo.",
       "faixas": [
         "Voz Ativa (Versão Rádio)",
         "Voz Ativa (Versão Baile)",
@@ -191,8 +191,8 @@
       "genero": "Rap",
       "quantidadeFaixas": 15,
       "destaque": false,
-      "descricao": "Álbum lançado em 2014, marcando o retorno do grupo com uma sonoridade diferente e 15 faixas.",
-      "conteudo": "Lançado em 2014, Cores & Valores é o sexto trabalho de estúdio dos Racionais MC's. O disco apresenta uma sonoridade diferente em relação aos trabalhos anteriores e reúne 15 faixas. Entre elas estão Cores & Valores, Preto Zica, A Praça e Quanto Vale o Show?.",
+      "descricao": "Álbum lançado em 2014, marcando o retorno do grupo com uma sonoridade diferente.",
+      "conteudo": "Cores & Valores é o sexto trabalho de estúdio dos Racionais MC's, com uma sonoridade diferente em relação aos trabalhos anteriores.",
       "faixas": [
         "Cores & Valores",
         "Somos o Que Somos",
@@ -219,6 +219,185 @@
         {
           "titulo": "Racionais MC's",
           "imagem": "/public/images/racionais.png"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "titulo": "O Menino Que Queria Ser Deus",
+      "artista": "Djonga",
+      "ano": 2018,
+      "tipo": "Álbum de estúdio",
+      "gravadora": "Ceia Ent.",
+      "genero": "Rap / Hip-Hop",
+      "quantidadeFaixas": 10,
+      "destaque": true,
+      "descricao": "Segundo álbum de estúdio de Djonga, com letras pessoais, reflexões e críticas sociais.",
+      "conteudo": "Lançado em 2018, o álbum consolidou Djonga como um dos nomes importantes do rap nacional. A obra aborda experiências pessoais, questões raciais e desigualdades sociais.",
+      "faixas": [
+        "Atípico",
+        "Junho de 94",
+        "Ufa",
+        "1010",
+        "Solto",
+        "Canção pro Meu Filho",
+        "Corra",
+        "Estouro",
+        "De Lá",
+        "Eterno"
+      ],
+      "imagem": "/public/images/djonga-o-menino.jpg",
+      "fotos": [
+        {
+          "titulo": "Capa de O Menino Que Queria Ser Deus",
+          "imagem": "/public/images/djonga-o-menino.jpg"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "titulo": "Gigantes",
+      "artista": "BK",
+      "ano": 2018,
+      "tipo": "Álbum de estúdio",
+      "gravadora": "Pirâmide Perdida Records",
+      "genero": "Rap / Hip-Hop",
+      "quantidadeFaixas": 13,
+      "destaque": false,
+      "descricao": "Álbum de BK que combina reflexões pessoais, vivências urbanas e sonoridades do rap contemporâneo.",
+      "conteudo": "Gigantes é um dos trabalhos de destaque do rapper BK, reunindo reflexões sobre identidade, sociedade e experiências pessoais.",
+      "faixas": [],
+      "imagem": "/public/images/bk-gigantes.jpg",
+      "fotos": [
+        {
+          "titulo": "Capa de Gigantes",
+          "imagem": "/public/images/bk-gigantes.jpg"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "titulo": "AmarElo",
+      "artista": "Emicida",
+      "ano": 2019,
+      "tipo": "Álbum de estúdio",
+      "gravadora": "Laboratório Fantasma",
+      "genero": "Rap / Hip-Hop",
+      "quantidadeFaixas": 11,
+      "destaque": true,
+      "descricao": "Projeto que celebra a vida, a ancestralidade, a cultura negra e a coletividade.",
+      "conteudo": "AmarElo apresenta reflexões sobre esperança, memória, ancestralidade e a valorização da cultura negra brasileira.",
+      "faixas": [],
+      "imagem": "/public/images/emicida-amarelo.jpg",
+      "fotos": [
+        {
+          "titulo": "Capa de AmarElo",
+          "imagem": "/public/images/emicida-amarelo.jpg"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "titulo": "Nó na Orelha",
+      "artista": "Criolo",
+      "ano": 2011,
+      "tipo": "Álbum de estúdio",
+      "gravadora": "Oloko Records",
+      "genero": "Rap / MPB",
+      "quantidadeFaixas": 10,
+      "destaque": false,
+      "descricao": "Álbum que mistura rap, samba, reggae e outros ritmos da música brasileira.",
+      "conteudo": "Nó na Orelha apresenta uma mistura de gêneros musicais e letras que retratam diferentes aspectos da sociedade brasileira.",
+      "faixas": [],
+      "imagem": "/public/images/criolo-no-na-orelha.jpg",
+      "fotos": [
+        {
+          "titulo": "Capa de Nó na Orelha",
+          "imagem": "/public/images/criolo-no-na-orelha.jpg"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "titulo": "Rap é Compromisso!",
+      "artista": "Sabotage",
+      "ano": 2000,
+      "tipo": "Álbum de estúdio",
+      "gravadora": "Atração",
+      "genero": "Rap / Hip-Hop",
+      "quantidadeFaixas": 12,
+      "destaque": false,
+      "descricao": "Álbum de estreia de Sabotage, referência do rap nacional e da cena musical paulistana.",
+      "conteudo": "Rap é Compromisso! é um trabalho marcante de Sabotage, conhecido por sua contribuição à história do hip-hop brasileiro.",
+      "faixas": [],
+      "imagem": "/public/images/sabotage-rap-e-compromisso.jpg",
+      "fotos": [
+        {
+          "titulo": "Capa de Rap é Compromisso!",
+          "imagem": "/public/images/sabotage-rap-e-compromisso.jpg"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "titulo": "Preço Curto... Prazo Longo",
+      "artista": "Charlie Brown Jr.",
+      "ano": 1999,
+      "tipo": "Álbum de estúdio",
+      "gravadora": "EMI",
+      "genero": "Rock / Rap Rock",
+      "quantidadeFaixas": 16,
+      "destaque": true,
+      "descricao": "Segundo álbum da banda, com mistura de rock, skate punk, reggae e hip-hop.",
+      "conteudo": "Preço Curto... Prazo Longo é um dos trabalhos importantes do Charlie Brown Jr., reunindo diferentes influências musicais e a identidade urbana da banda.",
+      "faixas": [],
+      "imagem": "/public/images/charlie-brown-preco-curto.jpg",
+      "fotos": [
+        {
+          "titulo": "Capa de Preço Curto... Prazo Longo",
+          "imagem": "/public/images/charlie-brown-preco-curto.jpg"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "titulo": "Usuário",
+      "artista": "Planet Hemp",
+      "ano": 1995,
+      "tipo": "Álbum de estúdio",
+      "gravadora": "Chaos",
+      "genero": "Rap Rock / Rock",
+      "quantidadeFaixas": 11,
+      "destaque": false,
+      "descricao": "Álbum de estreia do Planet Hemp, conhecido pela mistura de rap, rock e reggae.",
+      "conteudo": "Usuário marcou a estreia do Planet Hemp e apresenta uma combinação de rap, rock e reggae.",
+      "faixas": [],
+      "imagem": "/public/images/planet-hemp-usuario.jpg",
+      "fotos": [
+        {
+          "titulo": "Capa de Usuário",
+          "imagem": "/public/images/planet-hemp-usuario.jpg"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "titulo": "Esú",
+      "artista": "Baco Exu do Blues",
+      "ano": 2017,
+      "tipo": "Álbum de estúdio",
+      "gravadora": "999",
+      "genero": "Rap / Hip-Hop",
+      "quantidadeFaixas": 10,
+      "destaque": false,
+      "descricao": "Álbum de estreia de Baco Exu do Blues, com referências à cultura afro-brasileira e temas de identidade.",
+      "conteudo": "Esú apresenta a identidade artística de Baco Exu do Blues, com referências culturais, questões sociais e reflexões pessoais.",
+      "faixas": [],
+      "imagem": "/public/images/baco-esu.jpg",
+      "fotos": [
+        {
+          "titulo": "Capa de Esú",
+          "imagem": "/public/images/baco-esu.jpg"
         }
       ]
     }

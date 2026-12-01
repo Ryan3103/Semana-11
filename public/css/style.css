@@ -1,42 +1,182 @@
 
-/* ================================
-   CONFIGURAÇÕES GERAIS
-================================ */
+/* ========================================
+   PMUSIC - IDENTIDADE VISUAL
+======================================== */
 
-body {
+:root {
+    --primary: #f07836;
+    --primary-dark: #d96122;
+    --background: #f7f8fa;
+    --surface: #ffffff;
+    --text: #252832;
+    --muted: #777d89;
+    --border: #e9eaf0;
+    --radius: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body.site-body {
     min-height: 100vh;
     overflow-x: hidden;
+    background: var(--background);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
 }
 
 img {
     max-width: 100%;
 }
 
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 80px;
+/* ========================================
+   NAVEGAÇÃO
+======================================== */
+
+.site-navbar {
+    background: var(--surface) !important;
+    border-bottom: 1px solid var(--border);
+    padding: 15px 0;
 }
 
+.navbar-brand {
+    color: var(--text) !important;
+    font-size: 1.55rem !important;
+    letter-spacing: -1px;
+}
 
-/* ================================
-   CARROSSEL / HERO
-================================ */
+.brand-mark {
+    display: flex;
+    width: 35px;
+    height: 35px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 1.4rem;
+}
+
+.brand-dot {
+    color: var(--primary);
+}
+
+.site-navbar .nav-link {
+    color: #555b66 !important;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 9px 12px !important;
+    transition: color 0.2s ease;
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link.active {
+    color: var(--primary) !important;
+}
+
+.navbar-toggler {
+    border: 1px solid var(--border);
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(240, 120, 54, 0.15);
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* ========================================
+   TÍTULOS E TEXTOS
+======================================== */
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--primary);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-title {
+    margin-bottom: 12px;
+    color: var(--text);
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 750;
+    letter-spacing: -1.2px;
+}
+
+.section-subtitle {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.7;
+}
+
+/* ========================================
+   INTRODUÇÃO
+======================================== */
+
+.hero-section {
+    padding-top: 55px !important;
+}
+
+.hero-intro {
+    margin-bottom: 28px;
+}
+
+.hero-intro h1 {
+    max-width: 750px;
+    margin-bottom: 12px;
+    color: var(--text);
+    font-size: clamp(2rem, 5vw, 3.3rem);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.12;
+}
+
+.hero-intro h1 span {
+    color: var(--primary);
+}
+
+.hero-intro p {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* ========================================
+   CARROSSEL
+======================================== */
+
+#carrossel-destaques {
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #242630;
+}
 
 .hero {
     position: relative;
-    height: clamp(360px, 55vw, 460px);
+    height: clamp(340px, 45vw, 460px);
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: var(--radius);
 }
 
 .hero-img {
     position: absolute;
     inset: 0;
-
     display: block;
     width: 100%;
     height: 100%;
-
     object-fit: cover;
     object-position: center 20%;
 }
@@ -44,71 +184,239 @@ html {
 .hero-texto {
     position: absolute;
     z-index: 2;
-
-    left: 0;
     right: 0;
     bottom: 0;
-
-    padding: clamp(1rem, 4vw, 2rem);
-
+    left: 0;
+    padding: clamp(24px, 5vw, 48px);
     background: linear-gradient(
         to top,
-        rgba(0, 0, 0, 0.95) 0%,
-        rgba(0, 0, 0, 0.65) 55%,
-        rgba(0, 0, 0, 0) 100%
+        rgba(0, 0, 0, 0.92),
+        rgba(0, 0, 0, 0.45),
+        transparent
     );
 }
 
-.hero-texto p {
-    max-width: 38rem;
+.hero-texto h2 {
+    max-width: 700px;
+    margin-bottom: 10px;
+    color: #fff;
+    font-size: clamp(1.7rem, 4vw, 2.7rem);
+    font-weight: 800;
 }
 
+.hero-texto p {
+    max-width: 550px;
+    margin-bottom: 0;
+    color: #ededed !important;
+    line-height: 1.6;
+}
 
-/* ================================
-   CARDS
-================================ */
+#carrossel-destaques .carousel-control-prev,
+#carrossel-destaques .carousel-control-next {
+    width: 8%;
+}
+
+/* ========================================
+   ÁLBUNS E CARDS
+======================================== */
+
+#lista {
+    align-items: stretch;
+}
+
+#lista .card {
+    height: 100%;
+}
 
 .card {
+    overflow: hidden;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius);
+    background: var(--surface) !important;
+    color: var(--text);
+    box-shadow: 0 3px 15px rgba(30, 35, 50, 0.035);
     transition:
-        transform 0.2s ease,
-        border-color 0.2s ease;
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        border-color 0.22s ease;
 }
 
 .card:hover {
-    transform: translateY(-4px);
-    border-color: #ffc107 !important;
+    transform: translateY(-5px);
+    border-color: #f5c6a9 !important;
+    box-shadow: 0 12px 28px rgba(30, 35, 50, 0.09);
+}
+
+.card .card-body {
+    color: var(--text);
+}
+
+.card h3,
+.card h4,
+.card h5 {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 1.6;
 }
 
 .capa-album {
     display: block;
     width: 100%;
-    height: 200px;
+    height: 240px;
     object-fit: cover;
+    background: #eee;
 }
 
-
-/* ================================
-   GALERIA DE IMAGENS
-================================ */
-
-.galeria-img {
-    display: block;
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    border-radius: 8px;
-
-    transition: transform 0.3s ease;
+#lista .card .card-body {
+    padding: 18px;
 }
 
-.galeria-img:hover {
-    transform: scale(1.03);
+#lista .card .btn {
+    font-weight: 600;
 }
 
+/* ========================================
+   BOTÕES
+======================================== */
 
-/* ================================
-   ESTATÍSTICAS / GRÁFICO
-================================ */
+.btn {
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.btn-warning {
+    border-color: var(--primary) !important;
+    border-radius: 9px;
+    background: var(--primary) !important;
+    color: #fff !important;
+    font-weight: 650;
+}
+
+.btn-warning:hover {
+    transform: translateY(-1px);
+    border-color: var(--primary-dark) !important;
+    background: var(--primary-dark) !important;
+}
+
+.btn-outline-warning {
+    border-color: var(--primary) !important;
+    border-radius: 9px;
+    color: var(--primary) !important;
+    font-weight: 600;
+}
+
+.btn-outline-warning:hover {
+    background: var(--primary) !important;
+    color: #fff !important;
+}
+
+.btn-outline-light {
+    border-color: var(--border) !important;
+    color: var(--text) !important;
+}
+
+.btn-outline-light:hover {
+    border-color: var(--primary) !important;
+    background: var(--primary) !important;
+    color: #fff !important;
+}
+
+/* ========================================
+   PESQUISA
+======================================== */
+
+#form-busca {
+    max-width: 950px;
+    margin-right: auto;
+    margin-left: auto;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+#form-busca input {
+    min-width: 0;
+}
+
+#form-busca button {
+    margin: 4px;
+}
+
+#contador {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   FORMULÁRIOS
+======================================== */
+
+.form-control,
+.form-select {
+    min-height: 45px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--text);
+}
+
+.form-control::placeholder {
+    color: #a0a4ad;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(240, 120, 54, 0.13);
+}
+
+/* ========================================
+   ARTISTAS
+======================================== */
+
+#lista-artistas {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+#lista-artistas .btn {
+    padding: 11px 22px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    background: #fff;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+#lista-artistas .btn:hover,
+#lista-artistas .btn.active {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+}
+
+/* ========================================
+   ESTATÍSTICAS
+======================================== */
+
+.stats-card {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+.stats-card h3 {
+    color: var(--text);
+    font-weight: 700;
+}
 
 #grafico-albuns {
     display: block;
@@ -119,84 +427,118 @@ html {
     overflow: hidden;
 }
 
+/* ========================================
+   GALERIA
+======================================== */
 
-/* ================================
-   PESQUISA
-================================ */
-
-#form-busca input {
-    min-width: 0;
+.galeria-img {
+    display: block;
+    width: 100%;
+    height: 250px;
+    border-radius: 12px;
+    object-fit: cover;
+    transition: transform 0.25s ease;
 }
 
-#form-busca button {
-    margin-bottom: 5px;
+.galeria-img:hover {
+    transform: scale(1.025);
 }
 
+/* ========================================
+   SOBRE O PROJETO E AUTOR
+======================================== */
 
-/* ================================
-   SOBRE O AUTOR
-================================ */
+.author-card {
+    border-radius: 20px;
+}
+
+.author-avatar {
+    border: 6px solid #fff;
+    border-radius: 50%;
+    background: #fff0e7;
+    color: var(--primary);
+    box-shadow: 0 0 0 1px var(--border);
+}
 
 #sobre .card {
     overflow: hidden;
 }
 
-#sobre .rounded-circle {
-    flex-shrink: 0;
+#sobre .text-light {
+    color: var(--muted) !important;
 }
 
+/* ========================================
+   DETALHES E LISTAS
+======================================== */
 
-/* ================================
+.list-group-item {
+    border-color: var(--border) !important;
+    background: #fff !important;
+    color: var(--text) !important;
+}
+
+.badge {
+    font-weight: 600;
+}
+
+/* ========================================
    RODAPÉ
-================================ */
+======================================== */
 
-footer {
-    margin-top: 2rem;
+.site-footer {
+    margin-top: 50px;
+    border-top: 1px solid var(--border);
+    background: #fff;
 }
 
+.site-footer p {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
 
-/* ================================
-   TABLETS
-================================ */
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
 
 @media (max-width: 991px) {
-
-    .navbar-nav {
-        padding-top: 1rem;
+    .site-navbar .navbar-collapse {
+        padding-top: 12px;
     }
 
-    .navbar-nav .nav-link {
-        padding: 0.6rem 0;
+    .site-navbar .nav-link {
+        padding: 10px 0 !important;
+    }
+
+    .hero-section {
+        padding-top: 35px !important;
     }
 
     .hero {
-        height: 400px;
+        height: 390px;
     }
-
 }
 
-
-/* ================================
-   CELULARES
-================================ */
-
 @media (max-width: 576px) {
-
-    .hero {
-        height: 360px;
-        border-radius: 8px;
+    .hero-section {
+        padding-top: 28px !important;
     }
 
-    .hero-img {
-        object-position: center 20%;
+    .hero-intro h1 {
+        letter-spacing: -1px;
+    }
+
+    .hero {
+        height: 350px;
+        border-radius: 12px;
     }
 
     .hero-texto {
-        padding: 1.25rem;
+        padding: 22px;
     }
 
     .hero-texto h2 {
-        font-size: 1.5rem;
+        font-size: 1.55rem;
     }
 
     .hero-texto p {
@@ -204,43 +546,39 @@ footer {
     }
 
     .capa-album {
-        height: 220px;
+        height: 230px;
     }
 
     .galeria-img {
         height: 200px;
     }
 
-    #estatisticas .card {
-        padding: 1rem !important;
+    #form-busca {
+        padding: 14px;
+    }
+
+    .stats-card {
+        padding: 18px !important;
     }
 
     #estatisticas canvas {
         max-height: 300px;
     }
 
-    #form-busca button {
-        margin: 4px;
-    }
-
-    #sobre .card {
-        padding: 1.5rem !important;
+    .author-card {
+        padding: 22px !important;
     }
 
     footer {
         font-size: 0.85rem;
-        padding: 1.5rem 1rem !important;
     }
-
 }
 
-
-/* ================================
+/* ========================================
    ACESSIBILIDADE
-================================ */
+======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
@@ -248,5 +586,4 @@ footer {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
     }
-
 }
